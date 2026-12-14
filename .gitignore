@@ -1,0 +1,6 @@
+explorer.log
+explorer.pid
+.token
+inbox/
+node_modules/
+*.tmp

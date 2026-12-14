@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta http-equiv="Cache-Control" content="no-store">
+<meta name="theme-color" content="#12161c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Termux Explorer</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css?v=0.3.1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>📁</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <button id="sideBtn" class="btn ghost" title="Thư mục nhanh">☰</button>
+  <button id="backBtn" class="btn ghost" title="Quay lại">‹</button>
+  <button id="upBtn" class="btn ghost" title="Lên một cấp">↑</button>
+  <button id="titleBtn" class="title">
+    <b id="topName">…</b>
+    <small id="topCount"></small>
+  </button>
+  <input id="pathBox" class="pathbox" spellcheck="false" autocapitalize="none" autocomplete="off" inputmode="url" placeholder="/đường/dẫn">
+  <button id="goBtn" class="btn"><span>Đi</span></button>
+  <button id="findBtn" class="btn" title="Tìm đệ quy">🔍<span class="lbl"> Tìm</span></button>
+  <button id="viewBtn" class="btn" title="Đổi kiểu hiển thị">▦<span class="lbl"> Lưới</span></button>
+  <button id="moreBtn" class="btn ghost" title="Tuỳ chọn">⚙</button>
+</header>
+
+<div class="crumbs" id="crumbs"></div>
+
+<div class="layout">
+  <aside class="side" id="side">
+    <h2>Thư mục nhanh</h2>
+    <div id="roots"></div>
+    <h2>Tuỳ chọn</h2>
+    <label class="check"><input type="checkbox" id="hiddenChk"> Hiện file ẩn (.*)</label>
+    <label class="check"><input type="checkbox" id="sortSel" checked> Thư mục lên trước</label>
+    <div class="sortrow">
+      <span>Sắp xếp</span>
+      <select id="sortBox">
+        <option value="name">Tên</option>
+        <option value="time">Mới nhất</option>
+        <option value="size">Kích thước</option>
+        <option value="ext">Đuôi</option>
+      </select>
+    </div>
+    <label class="check"><input type="checkbox" id="overwriteChk"> Ghi đè khi tải lên</label>
+    <h2>Hàng đợi tải lên</h2>
+    <div id="uploads" class="uploads"></div>
+    <div class="sidefoot" id="sidefoot"></div>
+  </aside>
+
+  <main class="main">
+    <div class="listbar">
+      <input id="filterBox" class="filter" placeholder="Lọc tên…" spellcheck="false" autocapitalize="none" autocomplete="off">
+      <span id="status" class="status">đang tải…</span>
+      <span class="spacer"></span>
+      <button id="mkdirBtn" class="btn small">+ Thư mục</button>
+      <button id="newfileBtn" class="btn small">+ File</button>
+      <label class="btn small">↑ Tải lên<input type="file" id="uploadInput" multiple hidden></label>
+      <button id="refreshBtn" class="btn small ghost" title="Nạp lại (R)">⟳</button>
+    </div>
+    <div class="listwrap" id="listwrap">
+      <table class="list" id="list">
+        <thead><tr><th>Tên</th><th class="num">Kích thước</th><th class="time">Thời gian</th><th class="acts"></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="grid" id="grid" hidden></div>
+    </div>
+
+    <nav class="tabbar">
+      <button id="tRoot"><span>☰</span><small>gốc</small></button>
+      <button id="tUp"><span>⬆</span><small>lên</small></button>
+      <button id="tRefresh"><span>⟳</span><small>nạp</small></button>
+      <button id="tView"><span>▦</span><small>lưới</small></button>
+      <button id="tFind"><span>🔍</span><small>tìm</small></button>
+      <button id="tPlus"><span>＋</span><small>tạo</small></button>
+    </nav>
+  </main>
+
+  <section class="viewer" id="viewer" hidden>
+    <div class="vhead">
+      <button class="btn ghost" id="vprev" title="File trước">‹</button>
+      <strong id="vname">—</strong>
+      <span class="spacer"></span>
+      <button class="btn ghost" id="vnext" title="File sau">›</button>
+      <button class="btn small" id="vclose">Đóng</button>
+    </div>
+    <div class="vbody" id="vbody"></div>
+    <div class="vactions" id="vactions"></div>
+    <div class="vmeta" id="vmeta"></div>
+  </section>
+</div>
+
+<div class="pathform" id="pathForm" hidden>
+  <input id="pathInput" class="pathbox" spellcheck="false" autocapitalize="none" autocomplete="off" inputmode="url" placeholder="/đường/dẫn/tới/thư/mục">
+  <button class="btn primary" id="pathGo">Đi</button>
+</div>
+
+<div class="sheet" id="sheet" hidden></div>
+<div class="scrim" id="scrim" hidden></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js?v=0.3.1"></script>
+</body>
+</html>
